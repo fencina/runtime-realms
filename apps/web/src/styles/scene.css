@@ -1,0 +1,164 @@
+/* The scene is 320 by 180 art pixels. It grows in whole multiples so that every pixel stays square. */
+.stage-frame {
+  container-type: inline-size;
+}
+
+.stage {
+  --unit: max(1px, round(down, 100cqw / 320, 1px));
+  position: relative;
+  /* Keeps the depth order of the characters inside the scene. */
+  isolation: isolate;
+  overflow: hidden;
+  width: calc(320 * var(--unit));
+  height: calc(180 * var(--unit));
+  margin-inline: auto;
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+}
+
+/* A sprite shows one frame of a sheet. --w and --h are its size, --columns and --rows the sheet's. */
+.sprite {
+  position: absolute;
+  left: calc(var(--left, 0) * var(--unit));
+  top: calc(var(--top, 0) * var(--unit));
+  width: calc(var(--w) * var(--unit));
+  height: calc(var(--h) * var(--unit));
+  background-size: calc(var(--columns, 1) * 100%) calc(var(--rows, 1) * 100%);
+  background-position: calc(var(--column, 0) * var(--w) * var(--unit) * -1)
+    calc(var(--row, 0) * var(--h) * var(--unit) * -1);
+}
+
+.stall,
+.customer,
+.slot {
+  position: absolute;
+  transform: translate(calc(var(--x) * var(--unit)), calc(var(--y) * var(--unit)));
+}
+
+.slot {
+  --w: 14;
+  --h: 5;
+  --left: -7;
+  --top: -3;
+  opacity: 0.6;
+}
+
+.awning {
+  --w: 48;
+  --h: 40;
+  --columns: 5;
+  --left: -24;
+  --top: -40;
+}
+
+.monster {
+  --w: 22;
+  --h: 21;
+  --columns: 2;
+  --rows: 3;
+  --left: -11;
+  --top: -31;
+}
+
+.counter {
+  --w: 48;
+  --h: 13;
+  --left: -24;
+  --top: -13;
+}
+
+.stall > .sign {
+  --left: -4.5;
+  --top: -31;
+}
+
+.stall[data-status='crashed'] .monster {
+  --top: -21;
+}
+
+.stall[data-busy] .monster {
+  animation: work 300ms steps(2) infinite;
+}
+
+.customer {
+  transition: transform 450ms linear;
+}
+
+/* New customers walk in through the gate. */
+@starting-style {
+  .customer {
+    transform: translate(calc(11 * var(--unit)), calc(98 * var(--unit)));
+  }
+}
+
+.adventurer {
+  --w: 24;
+  --h: 30;
+  --columns: 4;
+  --rows: 10;
+  --left: -12;
+  --top: -30;
+}
+
+.customer[data-walking] .adventurer {
+  animation: walk 450ms steps(4) infinite;
+}
+
+.customer[data-walking='left'] .adventurer {
+  scale: -1 1;
+}
+
+.basket {
+  --w: 10;
+  --h: 9;
+  --columns: 3;
+  --left: -1;
+  --top: -9;
+}
+
+.signs {
+  position: absolute;
+  top: calc(-34 * var(--unit));
+  left: 0;
+  display: flex;
+  translate: -50%;
+}
+
+.sign {
+  --w: 9;
+  --h: 9;
+  --columns: 4;
+}
+
+.signs > .sign {
+  position: static;
+  flex: none;
+}
+
+@keyframes walk {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: calc(-96 * var(--unit));
+  }
+}
+
+@keyframes work {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: calc(-44 * var(--unit));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .customer {
+    transition: none;
+  }
+
+  .stage .sprite {
+    animation: none;
+  }
+}

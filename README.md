@@ -31,4 +31,5 @@ pnpm test:e2e     # browser tests against the production build
 - [AGENTS.md](AGENTS.md): working conventions for people and coding agents
 - [Lab guide](episodes/message-queues/lab/README.md): run the real experiments
 - [docs/trace-format.md](docs/trace-format.md): what a recording contains
+- [docs/design/art.md](docs/design/art.md): characters, scenes and how to change them
 - [docs/adr](docs/adr): architecture decisions

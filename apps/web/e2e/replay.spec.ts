@@ -36,3 +36,24 @@ test('reaches the recorded outcome and can restart', async ({ page }) => {
   await page.getByRole('button', { name: 'Restart' }).click();
   await expect(page.locator('.customer')).toHaveCount(0);
 });
+
+test('draws the scene with images that exist, in whole pixels', async ({ page }) => {
+  const art = new Map<string, number>();
+  page.on('response', (response) => {
+    const { pathname } = new URL(response.url());
+    if (pathname.startsWith('/art/')) art.set(pathname, response.status());
+  });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 800, height: 900 });
+  await page.goto('/en/episodes/message-queues');
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(page.getByTestId('cashier-1')).toHaveAttribute('data-busy');
+
+  await expect.poll(() => art.size).toBeGreaterThanOrEqual(7);
+  expect([...new Set(art.values())]).toEqual([200]);
+  expect((await page.locator('.stage').boundingBox())?.width).toBe(640);
+  await expect(page.getByTestId('customer-1').locator('.adventurer')).toHaveCSS(
+    'animation-name',
+    'none',
+  );
+});
