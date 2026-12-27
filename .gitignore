@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+*.log
+.DS_Store
+.env
+.env.*
+coverage/
+test-results/
+playwright-report/
+blob-report/
+# Unpublished local recordings
+episodes/*/lab/.recordings/
