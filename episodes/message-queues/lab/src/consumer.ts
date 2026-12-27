@@ -20,7 +20,7 @@ export interface ConsumerSettings {
 }
 
 const settings = readSettings<ConsumerSettings>();
-const emit = createEmitter(settings.id, 'src/consumer.ts', sendToRecorder);
+const emit = createEmitter(settings.id, sendToRecorder);
 
 // #region process-message
 /** Scans the items, then charges the customer. */
@@ -42,7 +42,7 @@ async function serve(message: ConsumeMessage, delivered: string): Promise<void> 
     // exchange configured, the broker would move it there; here it is dropped.
     channel.reject(message, false);
     emit('message.rejected', {
-      anchor: 'reject-invalid',
+      at: 'src/consumer.ts#reject-invalid',
       message: id,
       cause: delivered,
       payload: { reason: String(error) },
@@ -53,14 +53,14 @@ async function serve(message: ConsumeMessage, delivered: string): Promise<void> 
 
   // #region work-then-ack
   const started = emit('message.processing.started', {
-    anchor: 'process-message',
+    at: 'src/consumer.ts#process-message',
     message: id,
     cause: delivered,
     payload: {},
   });
   await checkOut(customer);
   const completed = emit('message.processing.completed', {
-    anchor: 'process-message',
+    at: 'src/consumer.ts#process-message',
     message: id,
     cause: started,
     payload: {},
@@ -73,7 +73,7 @@ async function serve(message: ConsumeMessage, delivered: string): Promise<void> 
   // Only now may the broker forget the message. AMQP sends no reply to an ack.
   channel.ack(message);
   emit('message.ack.sent', {
-    anchor: 'acknowledge-message',
+    at: 'src/consumer.ts#acknowledge-message',
     message: id,
     cause: completed,
     payload: { deliveryTag: message.fields.deliveryTag },
@@ -103,7 +103,7 @@ const { consumerTag } = await channel.consume(
     if (!message) throw new Error('Subscription cancelled by the broker');
 
     const delivered = emit('message.delivered', {
-      anchor: 'receive-delivery',
+      at: 'src/consumer.ts#receive-delivery',
       message: String(message.properties.messageId),
       cause: message.properties.headers?.['x-cause'] as string | undefined,
       payload: {
@@ -117,7 +117,7 @@ const { consumerTag } = await channel.consume(
 );
 // #endregion
 emit('consumer.subscribed', {
-  anchor: 'prefetch',
+  at: 'src/consumer.ts#prefetch',
   payload: { queue: QUEUE, prefetch: settings.prefetch },
 });
 

@@ -36,7 +36,7 @@ export async function observeQueue(emit: Emit, signal: AbortSignal): Promise<voi
       };
       if (JSON.stringify(sample) !== previous) {
         previous = JSON.stringify(sample);
-        emit('queue.observed', { anchor: 'observe-queue', payload: sample });
+        emit('queue.observed', { at: 'src/broker-observer.ts#observe-queue', payload: sample });
       }
     }
     await sleep(SAMPLE_INTERVAL_MS);

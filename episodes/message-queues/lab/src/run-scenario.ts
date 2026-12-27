@@ -26,7 +26,8 @@ export async function runScenario(scenario: Scenario): Promise<TraceRecorder> {
 
   await deleteTopology();
   const recorder = new TraceRecorder();
-  const emit = createEmitter('lab', 'src/run-scenario.ts', (event) => recorder.record(event));
+  const record = (event: EmittedEvent) => recorder.record(event);
+  const emit = createEmitter('lab', record);
 
   const start = (file: string, settings: ProducerSettings | ConsumerSettings) => {
     const child = fork(join(import.meta.dirname, file), [JSON.stringify(settings)]);
@@ -38,7 +39,7 @@ export async function runScenario(scenario: Scenario): Promise<TraceRecorder> {
     exits.push(
       once(child, 'close').then(([code, signal]: (number | string | null)[]) => {
         emit('process.exited', {
-          anchor: 'kill-consumer',
+          at: 'src/run-scenario.ts#kill-consumer',
           payload: {
             processId: settings.id,
             code: code as number | null,
@@ -59,7 +60,7 @@ export async function runScenario(scenario: Scenario): Promise<TraceRecorder> {
     if (consumerId !== failure?.consumerId || ++charges !== failure.afterCharge) return;
     children.get(consumerId)?.kill('SIGKILL');
     emit('process.killed', {
-      anchor: 'kill-consumer',
+      at: 'src/run-scenario.ts#kill-consumer',
       payload: { processId: consumerId, signal: 'SIGKILL' },
     });
   }
@@ -76,7 +77,7 @@ export async function runScenario(scenario: Scenario): Promise<TraceRecorder> {
       deadline,
     );
 
-    observing = observeQueue(emit, stopObserving.signal);
+    observing = observeQueue(createEmitter('observer', record), stopObserving.signal);
     observing.catch((error: unknown) => failed.abort(error));
 
     const { customers, arrivalIntervalMs } = scenario;

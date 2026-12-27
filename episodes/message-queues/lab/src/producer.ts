@@ -12,12 +12,12 @@ export interface ProducerSettings {
 }
 
 const settings = readSettings<ProducerSettings>();
-const emit = createEmitter(settings.id, 'src/producer.ts', sendToRecorder);
+const emit = createEmitter(settings.id, sendToRecorder);
 
 // #region publish-message
 function publish(channel: ConfirmChannel, customer: Customer): Promise<void> {
   const requested = emit('message.publish.requested', {
-    anchor: 'publish-message',
+    at: 'src/producer.ts#publish-message',
     message: customer.id,
     payload: { exchange: EXCHANGE, routingKey: ROUTING_KEY, items: customer.items },
   });
@@ -38,7 +38,7 @@ function publish(channel: ConfirmChannel, customer: Customer): Promise<void> {
         // The broker has taken responsibility for the message. No consumer is involved yet.
         if (error) return reject(error);
         emit('message.publish.confirmed', {
-          anchor: 'publisher-confirm',
+          at: 'src/producer.ts#publisher-confirm',
           message: customer.id,
           cause: requested,
           payload: {},
@@ -63,6 +63,7 @@ channel.on('return', (message) => {
 
 await declareTopology(channel);
 emit('topology.declared', {
+  at: 'src/topology.ts#declare-topology',
   payload: { exchange: EXCHANGE, queue: QUEUE, routingKey: ROUTING_KEY },
 });
 

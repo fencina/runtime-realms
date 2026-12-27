@@ -3,8 +3,8 @@ import { EVENTS, type LabEventType, type LabPayload } from '../../events.ts';
 
 export interface EventDetails<T extends LabEventType> {
   payload: LabPayload<T>;
-  /** The `#region` in `file` that performs the operation. */
-  anchor?: string;
+  /** The code that performs the operation: a file and the `#region` in it. */
+  at?: `src/${string}.ts#${string}`;
   /** The message this event is about. */
   message?: string;
   /** Id of the event that caused this one, when it is known for certain. */
@@ -17,13 +17,10 @@ export type Emit = <T extends LabEventType>(type: T, details: EventDetails<T>) =
  * Creates the function a process uses to describe what it is doing. It returns the event id, so that
  * later events can name their cause.
  */
-export function createEmitter(
-  actorId: string,
-  file: string,
-  send: (event: EmittedEvent) => void,
-): Emit {
+export function createEmitter(actorId: string, send: (event: EmittedEvent) => void): Emit {
   let count = 0;
-  return (type, { payload, anchor, message, cause }) => {
+  return (type, { payload, at, message, cause }) => {
+    const [file, anchor] = at?.split('#') ?? [];
     const id = `${actorId}:${++count}`;
     send({
       id,
@@ -33,7 +30,7 @@ export function createEmitter(
       emittedAt: preciseNow(),
       ...(message !== undefined && { correlationId: message }),
       ...(cause !== undefined && { causationId: cause }),
-      ...(anchor !== undefined && { source: { file, anchor } }),
+      ...(file !== undefined && anchor !== undefined && { source: { file, anchor } }),
       payload: { ...payload },
     });
     return id;
