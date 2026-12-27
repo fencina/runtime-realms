@@ -2,25 +2,431 @@
 
 :root {
   color-scheme: dark;
+  --ground: #14121f;
+  --panel: #1d1a2e;
+  --code: #0d1117;
+  --line: #4a4468;
+  --text: #f2ecdc;
+  --muted: #b5aec9;
+  --gold: #f2cc5b;
+  --marked: #2a2547;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   font-family: system-ui, sans-serif;
-  background: #14121f;
-  color: #f2ecdc;
+  line-height: 1.6;
+  background: var(--ground);
+  color: var(--text);
 }
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 88rem;
+  margin-inline: auto;
+  padding: 1.5rem 1rem 4rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--gold);
+}
+
+code,
+pre {
+  font-family: var(--mono);
+}
+
+:not(pre) > code {
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.prose {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.prose h2 {
+  margin-top: 2.5rem;
+}
+
+.prose li + li {
+  margin-top: 0.4rem;
+}
+
+.note {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.35rem 0.75rem 0.35rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.commands {
+  padding: 1rem;
+  overflow: auto;
+  background: var(--code);
+  border: 1px solid var(--line);
+}
+
+/* Player */
 
 .player {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
+  margin-block: 2rem;
+}
+
+.experiments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.experiments legend {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.experiments input {
+  position: absolute;
+  opacity: 0;
+}
+
+.experiments span,
+.controls button {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.experiments span:hover,
+.controls button:hover:enabled {
+  border-color: var(--gold);
+}
+
+.experiments :checked + span,
+.controls .primary:enabled {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--ground);
+  font-weight: 600;
+}
+
+.experiments :focus-visible + span {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+.question {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.dialogue {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 1rem;
+  border: 3px solid var(--text);
+  border-radius: 6px;
+  background: linear-gradient(#34427f, #1c2145);
+}
+
+.dialogue strong {
+  color: var(--gold);
+}
+
+.dialogue strong::after {
+  content: ':';
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.controls button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.progress {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progress li {
+  flex: 1;
+}
+
+.progress button {
+  width: 100%;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 0.5rem no-repeat;
+  cursor: pointer;
+}
+
+.progress [data-done],
+.progress [aria-current] {
+  background-image: linear-gradient(var(--gold), var(--gold));
+}
+
+.progress [aria-current] {
+  background-size: 100% 1rem;
+}
+
+.narrative {
+  margin-top: 0.75rem;
+}
+
+.narrative h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.narrative p:last-child {
+  margin-bottom: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.panel h3 {
+  margin: 0;
 }
 
 .scroll {
   position: relative;
   overflow: auto;
-  max-height: 24rem;
+  max-height: 26rem;
   margin: 0;
 }
 
-.line[data-active] {
+/* Code */
+
+.code select {
+  margin-bottom: 0.5rem;
+  padding: 0.4rem;
+  border: 1px solid var(--line);
+  background: var(--code);
+  color: var(--text);
+  font-family: var(--mono);
+}
+
+.code .scroll {
+  background: var(--code);
+}
+
+.code pre {
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 0.75rem 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.line {
   display: block;
-  background: #3a3560;
+  padding-inline: 0.75rem;
+  border-inline-start: 4px solid transparent;
+}
+
+.line[data-active] {
+  border-color: var(--gold);
+  background: var(--marked);
+}
+
+/* Events */
+
+.events {
+  padding: 0;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.events button {
+  display: grid;
+  grid-template-columns: 6.5rem 5.5rem minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-inline-start: 4px solid var(--line);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.events button:focus-visible {
+  outline-offset: -3px;
+}
+
+.events button:hover,
+.events [aria-current='true'] {
+  background: var(--marked);
+}
+
+.events .time {
+  text-align: end;
+}
+
+.events .time,
+.events .category {
+  color: var(--muted);
+}
+
+.events .type {
+  overflow-wrap: anywhere;
+}
+
+.events [data-category^='broker'] {
+  border-color: #e08a3c;
+}
+
+.events [data-category='observation'] {
+  border-color: #5cc4b0;
+}
+
+.events [data-category='processing-result'] {
+  border-color: var(--gold);
+}
+
+.events pre {
+  margin: 0;
+  padding: 0.25rem 0.5rem 0.5rem 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* State */
+
+.state .scroll {
+  max-height: 28rem;
+  font-size: 0.9rem;
+}
+
+.state h4,
+.state h5 {
+  margin: 0;
+}
+
+.state .observed {
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border-inline-start: 4px solid #5cc4b0;
+  background: var(--ground);
+}
+
+.state caption {
+  padding-top: 0.75rem;
+  font-weight: 600;
+  text-align: start;
+}
+
+.state tbody th {
+  font-weight: 400;
+}
+
+.counts {
+  display: flex;
+  gap: 2rem;
+  margin: 0.25rem 0;
+}
+
+.counts dd {
+  margin: 0;
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.provenance {
+  margin: 0;
+}
+
+@media (max-width: 40rem) {
+  .events button {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+
+  .events .type,
+  .events .category {
+    grid-column: 2;
+  }
+}
+
+/* The stage needs 640 pixels for its second size, and the code deserves the rest. */
+@media (min-width: 72rem) {
+  .player {
+    grid-template-columns: 640px minmax(0, 1fr);
+  }
+
+  .experiments,
+  .question,
+  .provenance {
+    grid-column: 1 / -1;
+  }
+
+  .code {
+    contain: size;
+    min-height: 32rem;
+  }
+
+  .code .scroll {
+    flex: 1;
+    max-height: none;
+  }
 }

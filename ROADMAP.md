@@ -9,7 +9,7 @@ Each row is one branch and pull request.
 | 3   | `feat/replay-poc`         | Minimal synchronized replay in the browser                 | Done    |
 | 4   | `feat/lab-experiments`    | All experiments, integration tests, lab guide              | Done    |
 | 5   | `feat/art-and-scenes`     | Original characters and marketplace scenes                 | Done    |
-| 6   | `feat/episode-player`     | Full player, inspectors and English narrative              | Planned |
+| 6   | `feat/episode-player`     | Full player, inspectors and English narrative              | Done    |
 | 7   | `feat/blog-and-i18n`      | Homepage, catalog, SEO, three languages                    | Planned |
 | 8   | `chore/release-readiness` | End-to-end checks, authoring guide, completion audit       | Planned |
 
