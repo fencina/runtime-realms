@@ -1,5 +1,5 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": { "types": ["node"] },
-  "include": ["*.ts", "lab", "story", "tests"]
+  "include": ["*.ts", "lab", "locales", "story", "tests"]
 }

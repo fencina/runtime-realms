@@ -1,5 +1,7 @@
+import { resolveSteps } from '@runtime-realms/trace/replay';
 import type { ExecutionTrace } from '@runtime-realms/trace/schema';
 import { expect } from 'vitest';
+import { EXPERIMENTS } from '../story/experiments.ts';
 import { parseLabEvents, type LabEvent } from '../verify.ts';
 
 /**
@@ -69,6 +71,10 @@ export function expectLesson(trace: ExecutionTrace): void {
   const lesson = LESSONS[trace.scenarioId];
   if (!lesson) throw new Error(`Describe in lessons.ts what ${trace.scenarioId} demonstrates`);
   lesson(parseLabEvents(trace.events));
+
+  // The steps must fit any run, or recording again could break the story. This throws if not.
+  const steps = EXPERIMENTS.find(({ id }) => id === trace.scenarioId)?.steps ?? [];
+  expect(resolveSteps(trace.events, steps).at(-1)?.to).toBe(trace.events.length);
 }
 
 const messages = (events: LabEvent[], type: LabEvent['type']) =>
