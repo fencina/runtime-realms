@@ -17,6 +17,10 @@ pnpm install
 pnpm lint         # ESLint and Prettier
 pnpm typecheck
 pnpm test         # unit tests, no Docker needed
+pnpm dev          # run the site locally
+pnpm build        # production build, fails if a recording is stale
+pnpm exec playwright install   # once, before the browser tests
+pnpm test:e2e     # browser tests against the production build
 ```
 
 ## Documentation

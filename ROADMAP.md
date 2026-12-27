@@ -6,7 +6,7 @@ Each row is one branch and pull request.
 | --- | ------------------------- | ---------------------------------------------------------- | ------- |
 | 1   | `chore/foundation`        | Workspace, tooling, CI, core documentation                 | Done    |
 | 2   | `feat/lab-recording`      | Trace contract, recorder, first genuine RabbitMQ recording | Done    |
-| 3   | `feat/replay-poc`         | Minimal synchronized replay in the browser                 | Planned |
+| 3   | `feat/replay-poc`         | Minimal synchronized replay in the browser                 | Done    |
 | 4   | `feat/lab-experiments`    | All experiments, integration tests, lab guide              | Planned |
 | 5   | `feat/art-and-scenes`     | Original characters and marketplace scenes                 | Planned |
 | 6   | `feat/episode-player`     | Full player, inspectors and English narrative              | Planned |

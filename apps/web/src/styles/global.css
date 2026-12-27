@@ -1,0 +1,52 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #14121f;
+  color: #f2ecdc;
+}
+
+.player {
+  display: grid;
+  gap: 1rem;
+}
+
+.stage {
+  --unit: calc(100cqw / 320);
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #4c7a5a;
+}
+
+.actor {
+  position: absolute;
+  width: calc(14 * var(--unit));
+  height: calc(20 * var(--unit));
+  background: #e8b04a;
+  color: #14121f;
+  transform: translate(calc((var(--x) - 7) * var(--unit)), calc((var(--y) - 20) * var(--unit)));
+  transition: transform 450ms linear;
+}
+
+.cashier {
+  background: #6d7bd1;
+}
+
+.scroll {
+  position: relative;
+  overflow: auto;
+  max-height: 24rem;
+  margin: 0;
+}
+
+.line[data-active] {
+  display: block;
+  background: #3a3560;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .actor {
+    transition: none;
+  }
+}

@@ -6,7 +6,8 @@
   "exports": {
     "./schema": "./src/schema/index.ts",
     "./recorder": "./src/recorder/index.ts",
-    "./source": "./src/source/index.ts"
+    "./source": "./src/source/index.ts",
+    "./replay": "./src/replay/index.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"

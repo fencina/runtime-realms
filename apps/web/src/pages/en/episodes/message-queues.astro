@@ -1,0 +1,19 @@
+---
+import '../../../styles/global.css';
+import { Player } from '../../../player/Player.tsx';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Replay proof of concept</title>
+  </head>
+  <body>
+    <main>
+      <h1>Replay proof of concept</h1>
+      <p>This replays a recorded run of real RabbitMQ. It is not a live connection.</p>
+      <Player client:load />
+    </main>
+  </body>
+</html>

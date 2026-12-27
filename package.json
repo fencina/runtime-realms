@@ -10,16 +10,22 @@
   "scripts": {
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
-    "typecheck": "pnpm -r --parallel run typecheck",
+    "typecheck": "tsc && pnpm -r --parallel run typecheck",
     "test": "vitest run",
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "lab:up": "docker compose -f episodes/message-queues/lab/docker-compose.yml up -d --wait",
     "lab:down": "docker compose -f episodes/message-queues/lab/docker-compose.yml down --volumes",
     "lab:run": "node episodes/message-queues/lab/src/cli.ts run",
-    "lab:record": "node episodes/message-queues/lab/src/cli.ts record"
+    "lab:record": "node episodes/message-queues/lab/src/cli.ts record",
+    "dev": "pnpm --filter @runtime-realms/web dev",
+    "build": "pnpm --filter @runtime-realms/web build",
+    "preview": "pnpm --filter @runtime-realms/web preview",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
     "eslint": "10.17.0",
     "eslint-plugin-astro": "3.2.3",
