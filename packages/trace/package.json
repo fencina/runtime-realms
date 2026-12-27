@@ -1,0 +1,17 @@
+{
+  "name": "@runtime-realms/trace",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./schema": "./src/schema/index.ts",
+    "./recorder": "./src/recorder/index.ts",
+    "./source": "./src/source/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}
