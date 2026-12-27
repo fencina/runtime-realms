@@ -19,13 +19,14 @@ A visitor never connects to a broker. The site is static.
 
 ## Modules
 
-| Path                      | Responsibility                                                   | Must not                                |
-| ------------------------- | ---------------------------------------------------------------- | --------------------------------------- |
-| `packages/trace`          | Trace schema, recorder (Node only), replay engine (browser-safe) | Know about any specific episode's story |
-| `episodes/<id>/lab`       | Real implementation, scenarios, instrumentation, Docker          | Know about the UI                       |
-| `episodes/<id>/traces`    | Published recordings                                             | Be edited by hand                       |
-| `episodes/<id>` (content) | Steps, scene choices, locales                                    | State outcomes absent from a trace      |
-| `apps/web`                | Pages, player, inspectors, scene rendering                       | Import lab or recorder code             |
+| Path                    | Responsibility                                                   | Must not                                |
+| ----------------------- | ---------------------------------------------------------------- | --------------------------------------- |
+| `packages/trace`        | Trace schema, recorder (Node only), replay engine (browser-safe) | Know about any specific episode's story |
+| `episodes/<id>/lab`     | Real implementation, scenarios, instrumentation, Docker          | Know about the UI                       |
+| `episodes/<id>/traces`  | Published recordings                                             | Be edited by hand                       |
+| `episodes/<id>/story`   | Steps, state derivation, facts quoted by the text                | State outcomes absent from a trace      |
+| `episodes/<id>/locales` | The words of the episode, one file per language                  | Hard-code values that vary between runs |
+| `apps/web`              | Pages, player, inspectors, scene rendering                       | Import lab or recorder code             |
 
 ESLint enforces the last boundary.
 

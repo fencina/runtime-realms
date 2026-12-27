@@ -1,0 +1,112 @@
+---
+import '../styles/global.css';
+import type { EpisodeText } from '@runtime-realms/episode-message-queues/locales/text.ts';
+import type { UiText } from '../i18n/ui.ts';
+import { Player } from '../player/Player.tsx';
+import { RichText } from './RichText.tsx';
+
+interface Props {
+  episode: EpisodeText;
+  ui: UiText;
+  locale: string;
+}
+const { episode, ui, locale } = Astro.props;
+const { analogy, lab, references } = episode;
+
+const COMMANDS = `git clone https://github.com/fencina/runtime-realms.git
+cd runtime-realms
+pnpm install
+pnpm lab:up
+pnpm lab:run consumer-failure
+pnpm lab:down`;
+---
+
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{episode.title}</title>
+    <meta name="description" content={episode.summary} />
+  </head>
+  <body>
+    <main>
+      <header class="prose">
+        <h1>{episode.title}</h1>
+        {episode.introduction.map((paragraph) => (
+          <p>
+            <RichText text={paragraph} />
+          </p>
+        ))}
+      </header>
+
+      <noscript>
+        <p class="prose">{ui.needsScript}</p>
+      </noscript>
+      <Player client:load ui={ui} text={episode.experiments} locale={locale} />
+
+      <div class="prose">
+        <h2>{analogy.heading}</h2>
+        <p>{analogy.introduction}</p>
+        <table>
+          <thead>
+            <tr>
+              {analogy.columns.map((column) => (
+                <th scope="col">{column}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {analogy.rows.map(([story, concept]) => (
+              <tr>
+                <td>{story}</td>
+                <td>{concept}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <h2>{analogy.limitsHeading}</h2>
+        <ul>
+          {analogy.limits.map((limit) => (
+            <li>
+              <RichText text={limit} />
+            </li>
+          ))}
+        </ul>
+
+        {episode.sections.map(({ heading, paragraphs, points }) => (
+          <>
+            <h2>{heading}</h2>
+            {paragraphs.map((paragraph) => (
+              <p>
+                <RichText text={paragraph} />
+              </p>
+            ))}
+            {points && (
+              <ul>
+                {points.map((point) => (
+                  <li>
+                    <RichText text={point} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
+        ))}
+
+        <h2>{lab.heading}</h2>
+        <p>{lab.introduction}</p>
+        <pre class="commands" tabindex="0"><code>{COMMANDS}</code></pre>
+
+        <h2>{references.heading}</h2>
+        <ul>
+          {references.links.map(({ label, url }) => (
+            <li>
+              <a href={url}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </main>
+  </body>
+</html>

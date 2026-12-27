@@ -1,3 +1,4 @@
+import { ADVENTURER_CLASSES, SHOPKEEPERS, type AdventurerClass, type Monster } from './cast.ts';
 import { Canvas, grid, mirror, type Grid } from './pixels.ts';
 
 /**
@@ -5,8 +6,6 @@ import { Canvas, grid, mirror, type Grid } from './pixels.ts';
  * outfit and shared legs, stacked in a 16 by 24 body, with room around it for what they carry.
  */
 interface Adventurer {
-  /** The class, as in a role-playing game. */
-  role: string;
   head: Grid;
   outfit: Grid;
   boots: string;
@@ -61,9 +60,8 @@ const PLATE = cut(`
   ....kcCkleKcCk..
   ....kkkkkkkkkk..`).map((row) => row.replace('K', 'k'));
 
-const ADVENTURERS: Adventurer[] = [
-  {
-    role: 'Knight',
+const ADVENTURERS: Record<AdventurerClass, Adventurer> = {
+  knight: {
     boots: 'E',
     head: grid(`
       ..kkkk..........
@@ -87,8 +85,7 @@ const ADVENTURERS: Adventurer[] = [
       canvas.rect(1, 16, 7, 1, 'y');
     },
   },
-  {
-    role: 'Dark wizard',
+  'dark-wizard': {
     boots: 'P',
     head: grid(`
       .....kkkkk......
@@ -105,8 +102,7 @@ const ADVENTURERS: Adventurer[] = [
     outfit: dye(ROBE, 'p', 'P', 'd'),
     gear: (canvas) => staff(canvas, 'r', 'm'),
   },
-  {
-    role: 'Priest',
+  priest: {
     boots: 's',
     head: grid(`
       .....kkkkkk.....
@@ -123,8 +119,7 @@ const ADVENTURERS: Adventurer[] = [
     outfit: dye(ROBE, 'w', 's', 'b'),
     gear: (canvas) => staff(canvas, 'y', 'w'),
   },
-  {
-    role: 'Archer',
+  archer: {
     boots: 'N',
     head: grid(`
       .kkk............
@@ -148,8 +143,7 @@ const ADVENTURERS: Adventurer[] = [
       });
     },
   },
-  {
-    role: 'Lancer',
+  lancer: {
     boots: 'B',
     head: grid(`
       ......kkkkk.....
@@ -176,8 +170,7 @@ const ADVENTURERS: Adventurer[] = [
       canvas.rect(2, 7, 3, 1, 'r');
     },
   },
-  {
-    role: 'Monk',
+  monk: {
     boots: 'Q',
     head: grid(`
       ......kkk.......
@@ -194,8 +187,7 @@ const ADVENTURERS: Adventurer[] = [
     outfit: dye(TUNIC, 'o', 'O', 'y', 'q'),
     gear: () => undefined,
   },
-  {
-    role: 'Chemist',
+  chemist: {
     boots: 'N',
     head: grid(`
       ................
@@ -221,8 +213,7 @@ const ADVENTURERS: Adventurer[] = [
       canvas.rect(5, 15, 2, 1, 'k');
     },
   },
-  {
-    role: 'Thief',
+  thief: {
     boots: 'd',
     head: grid(`
       ................
@@ -244,8 +235,7 @@ const ADVENTURERS: Adventurer[] = [
       canvas.set(7, 23, 'y');
     },
   },
-  {
-    role: 'Bard',
+  bard: {
     boots: 'M',
     head: grid(`
       .kkkk...........
@@ -269,8 +259,7 @@ const ADVENTURERS: Adventurer[] = [
       canvas.rect(3, 10, 1, 9, 'n');
     },
   },
-  {
-    role: 'Beastmaster',
+  beastmaster: {
     boots: 'N',
     head: grid(`
       ...kk....kk.....
@@ -294,7 +283,7 @@ const ADVENTURERS: Adventurer[] = [
       canvas.rect(3, 17, 1, 8, 'N');
     },
   },
-];
+};
 
 function staff(canvas: Canvas, gem: string, shine: string): void {
   canvas.rect(2, 9, 3, 19, 'k');
@@ -320,8 +309,9 @@ const PASS = cut(`
   ......kkkkk.....`);
 
 /** Walk cycle: stand, stride, pass, stride. The body dips as the legs spread. */
-export const adventurerFrames = ADVENTURERS.map(({ head, outfit, boots, gear }) =>
-  [STAND, STRIDE, PASS, STRIDE].map((legs, frame) => {
+export const adventurerFrames = ADVENTURER_CLASSES.map((name) => {
+  const { head, outfit, boots, gear } = ADVENTURERS[name];
+  return [STAND, STRIDE, PASS, STRIDE].map((legs, frame) => {
     const dip = frame % 2;
     const canvas = new Canvas(ADVENTURER.width, ADVENTURER.height);
     gear(canvas);
@@ -333,14 +323,12 @@ export const adventurerFrames = ADVENTURERS.map(({ head, outfit, boots, gear }) 
     canvas.draw(outfit, BODY.x, BODY.y + head.length + dip);
     canvas.draw(head, BODY.x, BODY.y + dip);
     return canvas.toGrid();
-  }),
-);
+  });
+});
 
 /** Friendly monsters who run the shops, seen from the front. They play the consumers. Half a body. */
-const MONSTERS: { kind: string; body: Grid }[] = [
-  {
-    kind: 'Goblin',
-    body: grid(`
+const MONSTERS: Record<Monster, Grid> = {
+  goblin: grid(`
       ...........
       ......kkkkk
       .....kggggg
@@ -362,10 +350,7 @@ const MONSTERS: { kind: string; body: Grid }[] = [
       .kggNnnnyyy
       .kggkNnnnnn
       .kkkkkkkkkk`),
-  },
-  {
-    kind: 'Dragon',
-    body: grid(`
+  dragon: grid(`
       ..kk.......
       ..kwk......
       ..kswk.....
@@ -387,10 +372,7 @@ const MONSTERS: { kind: string; body: Grid }[] = [
       .krrRrryyyy
       .kwwkRrooyy
       .kkkkkkkkkk`),
-  },
-  {
-    kind: 'Mimic',
-    body: grid(`
+  mimic: grid(`
       ...........
       ...kkkkkkkk
       ..kOnnnnnyy
@@ -412,11 +394,10 @@ const MONSTERS: { kind: string; body: Grid }[] = [
       .kyOnnnnkyy
       .kyONNNNNkk
       .kkkkkkkkkk`),
-  },
-];
+};
 
 /** At rest, and leaning down to scan an item. */
-export const monsterFrames = MONSTERS.map(({ body }) => {
-  const front = mirror(body);
+export const monsterFrames = SHOPKEEPERS.map((name) => {
+  const front = mirror(MONSTERS[name]);
   return [front, ['.'.repeat(22), ...front.slice(0, -1)]];
 });

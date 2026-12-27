@@ -4,10 +4,10 @@ import type {
   ShopState,
 } from '@runtime-realms/episode-message-queues/story/shop-state.ts';
 import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { ADVENTURER_CLASSES, SHOPKEEPERS } from '../art/cast.ts';
 import { layOutShop, type Placed, type PlacedCashier, type Point } from './scene-layout.ts';
 
-const CAST_SIZE = 10;
-const STALL_COLORS = 3;
+const STALL_COLORS = SHOPKEEPERS.length;
 const SIGN = { coin: 0, alarm: 1, unconfirmed: 2, stars: 3 };
 /** Matches the movement transition in scene.css. */
 const WALK_MS = 450;
@@ -100,7 +100,10 @@ function Customer({
 }) {
   return (
     <Walker x={x} y={y} id={actor.id} place={actor.place}>
-      <div className="sprite adventurer" style={frame('adventurers', 0, index % CAST_SIZE)} />
+      <div
+        className="sprite adventurer"
+        style={frame('adventurers', 0, index % ADVENTURER_CLASSES.length)}
+      />
       <div
         className="sprite basket"
         style={frame('baskets', actor.items > 4 ? 2 : actor.items > 2 ? 1 : 0)}
