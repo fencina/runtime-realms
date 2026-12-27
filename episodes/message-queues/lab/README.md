@@ -17,6 +17,22 @@ RabbitMQ's management UI is at <http://127.0.0.1:15672> (user `lab`, password `l
 
 Run one experiment at a time: they share a queue, which each run deletes before and after.
 
+## Experiments
+
+| Scenario              | Setup                                                     | Always happens                                                                      | May vary                         |
+| --------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------- |
+| `basic-queue`         | 1 cashier, 5 customers                                    | A line forms. Customers are served in arrival order                                 | How long the line gets           |
+| `competing-consumers` | 3 cashiers of different speeds                            | Customers finish in a different order from the one they arrived in                  | Who serves whom                  |
+| `prefetch-1`          | Fast and slow cashier, 10 equal customers                 | The fast cashier serves more                                                        | The exact split, such as 8 and 2 |
+| `prefetch-5`          | The same, with prefetch 5                                 | Each cashier gets 5. The fast one ends up idle while customers wait at the slow one | Order of completion              |
+| `consumer-failure`    | 2 cashiers, one killed between charging and acknowledging | One customer is redelivered with `redelivered: true` and charged twice              | Which customer                   |
+
+These claims are written as checks in `../tests/lessons.ts`, which run on the published recordings and
+on every fresh run.
+
+To add an experiment, add it to `src/scenarios.ts`, describe what it demonstrates in `lessons.ts`, and
+record it.
+
 ## Record a trace
 
 ```bash
