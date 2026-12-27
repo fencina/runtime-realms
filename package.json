@@ -11,7 +11,12 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "typecheck": "pnpm -r --parallel run typecheck",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "lab:up": "docker compose -f episodes/message-queues/lab/docker-compose.yml up -d --wait",
+    "lab:down": "docker compose -f episodes/message-queues/lab/docker-compose.yml down --volumes",
+    "lab:run": "node episodes/message-queues/lab/src/cli.ts run",
+    "lab:record": "node episodes/message-queues/lab/src/cli.ts record"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

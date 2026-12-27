@@ -219,6 +219,24 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(vite@8.4.6(@types/node@26.6.12))
 
+  episodes/message-queues:
+    dependencies:
+      '@runtime-realms/trace':
+        specifier: workspace:*
+        version: link:../../packages/trace
+      amqplib:
+        specifier: 2.4.5
+        version: 2.4.5
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+
+  packages/trace:
+    dependencies:
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+
 packages:
 
   '@astrojs/compiler-binding-android-arm64@0.5.3':
@@ -692,6 +710,10 @@ packages:
 
   ajv@6.15.1:
     resolution: {integrity: sha512-mKs4JNcB+u0Oc33E0AWfBgLCy4SCWKhJHBgpwxem9SwAR4x7AOPWdz/3qhAOQdyNMDMgyE6TttQD7uacwzYj3w==}
+
+  amqplib@2.4.5:
+    resolution: {integrity: sha512-AlwqUug9rpP4BG2lHETDUVS6J5VDyUPUeRWkJA7NVuKu7QGKFYFs3/U0ztYoSq2RYn3sq45M7z1/9vxGg8HXPA==}
+    engines: {node: '>=18'}
 
   assertion-error@2.0.1:
     resolution: {integrity: sha512-Izi8RQcffqCeNVgFigKli1ssklIbpHnCYc6AknXGYoB6grJqyeby7jv12JUQgmTAnIDnbck1uxksT4dzN3PWBA==}
@@ -1799,6 +1821,8 @@ snapshots:
       fast-json-stable-stringify: 2.1.0
       json-schema-traverse: 0.4.1
       uri-js: 4.4.1
+
+  amqplib@2.4.5: {}
 
   assertion-error@2.0.1: {}
 

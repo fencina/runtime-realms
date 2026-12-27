@@ -9,5 +9,3 @@ coverage/
 test-results/
 playwright-report/
 blob-report/
-# Unpublished local recordings
-episodes/*/lab/.recordings/
