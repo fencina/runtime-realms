@@ -25,4 +25,6 @@ pnpm test         # unit tests, no Docker needed
 - [ARCHITECTURE.md](ARCHITECTURE.md): modules, boundaries, data flow
 - [ROADMAP.md](ROADMAP.md): milestones and status
 - [AGENTS.md](AGENTS.md): working conventions for people and coding agents
+- [Lab guide](episodes/message-queues/lab/README.md): run the real experiments
+- [docs/trace-format.md](docs/trace-format.md): what a recording contains
 - [docs/adr](docs/adr): architecture decisions

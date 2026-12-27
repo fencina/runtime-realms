@@ -1,0 +1,21 @@
+name: runtime-realms-message-queues
+
+services:
+  rabbitmq:
+    # 4.4.2-management-alpine, pinned so every reader runs the broker that was recorded.
+    image: rabbitmq:4.4.2-management-alpine@sha256:6d46b6db6905068152b2930d3301ec7a8ab5ed4b287e2c8f57f23c86a338cd5a
+    hostname: marketplace
+    environment:
+      # Local-only credentials. Never reuse them outside this lab.
+      RABBITMQ_DEFAULT_USER: lab
+      RABBITMQ_DEFAULT_PASS: lab
+    ports:
+      # Bound to loopback: the broker is not reachable from the network.
+      - '127.0.0.1:${LAB_AMQP_PORT:-5672}:5672'
+      - '127.0.0.1:${LAB_MANAGEMENT_PORT:-15672}:15672'
+    healthcheck:
+      test: ['CMD', 'rabbitmq-diagnostics', '-q', 'check_port_connectivity']
+      interval: 3s
+      timeout: 10s
+      retries: 20
+      start_period: 5s
