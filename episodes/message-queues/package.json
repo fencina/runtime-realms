@@ -10,5 +10,8 @@
     "@runtime-realms/trace": "workspace:*",
     "amqplib": "2.4.5",
     "zod": "4.6.7"
+  },
+  "exports": {
+    "./*": "./*"
   }
 }
