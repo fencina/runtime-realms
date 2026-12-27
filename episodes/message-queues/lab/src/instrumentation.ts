@@ -7,19 +7,19 @@ export interface EventDetails<T extends LabEventType> {
   at?: `src/${string}.ts#${string}`;
   /** The message this event is about. */
   message?: string;
-  /** Id of the event that caused this one, when it is known for certain. */
-  cause?: string | undefined;
+  /** The event that caused this one, when it is known for certain. */
+  causedByEventId?: string | undefined;
 }
 
 export type Emit = <T extends LabEventType>(type: T, details: EventDetails<T>) => string;
 
 /**
  * Creates the function a process uses to describe what it is doing. It returns the event id, so that
- * later events can name their cause.
+ * later events can refer to their cause.
  */
 export function createEmitter(actorId: string, send: (event: EmittedEvent) => void): Emit {
   let count = 0;
-  return (type, { payload, at, message, cause }) => {
+  return (type, { payload, at, message, causedByEventId }) => {
     const [file, anchor] = at?.split('#') ?? [];
     const id = `${actorId}:${++count}`;
     send({
@@ -29,7 +29,7 @@ export function createEmitter(actorId: string, send: (event: EmittedEvent) => vo
       actorId,
       emittedAt: preciseNow(),
       ...(message !== undefined && { correlationId: message }),
-      ...(cause !== undefined && { causationId: cause }),
+      ...(causedByEventId !== undefined && { causationId: causedByEventId }),
       ...(file !== undefined && anchor !== undefined && { source: { file, anchor } }),
       payload: { ...payload },
     });
