@@ -1,4 +1,4 @@
-import { shopkeeperFrames, villagerFrames } from './characters.ts';
+import { adventurerFrames, monsterFrames } from './characters.ts';
 import { baskets, counter, signs, slot, square, stalls, STALL } from './market.ts';
 import { Canvas, type Grid } from './pixels.ts';
 
@@ -16,8 +16,8 @@ function sheet(rows: readonly (readonly Grid[])[]): Canvas {
 /** Every image of the scene by file name. Drawn at build time; the browser only gets the PNGs. */
 export const SHEETS: Record<string, () => Canvas> = {
   square,
-  villagers: () => sheet(villagerFrames),
-  shopkeepers: () => sheet(shopkeeperFrames),
+  adventurers: () => sheet(adventurerFrames),
+  monsters: () => sheet(monsterFrames),
   baskets: () => sheet([baskets]),
   signs: () => sheet([signs]),
   slot: () => sheet([[slot]]),

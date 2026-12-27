@@ -1,16 +1,15 @@
 # Art and scenes
 
-A small market town, drawn in the style of 16-bit fantasy games. All artwork is original.
+A castle town in the spirit of 16-bit fantasy role-playing games: castles, villages, adventurers and
+monsters. All artwork is original. Do not copy characters, costumes or maps from an existing game.
 
 ## Cast
 
-| Villagers (customers) |                            | Shopkeepers (cashiers) |          |
-| --------------------- | -------------------------- | ---------------------- | -------- |
-| Pip                   | Mouse who carries messages | Hex                    | A cat    |
-| Momo                  | Mushroom who heals         | Bram                   | A bear   |
-| Rune                  | Stone guardian             | Juno                   | A rabbit |
-| Echo                  | Owl wizard                 |                        |          |
-| Byte                  | Frog adventurer            |                        |          |
+Adventurers are recognisable by their class: knight, dark wizard, priest, archer, lancer, monk,
+chemist, thief, bard and beastmaster. They play the customers. There are ten, so no two customers of
+an experiment look the same.
+
+The shops are run by friendly monsters: a goblin, a dragon and a mimic. They play the cashiers.
 
 The cast is meant to return in other episodes, in other roles.
 
@@ -24,7 +23,7 @@ The cast is meant to return in other episodes, in other roles.
 | Ovals beside a stall                | The consumer's prefetch: one per message it may hold            |
 | Customer on an oval                 | Delivered and not acknowledged                                  |
 | Basket size                         | Number of items, which sets the processing time                 |
-| Shopkeeper moving                   | Processing                                                      |
+| Monster moving                      | Processing                                                      |
 | Coin                                | One charge. Two coins mean the message was processed twice      |
 | Customer leaves                     | The consumer sent its ack                                       |
 | Grey stall, stars, exclamation mark | The consumer was killed, and its customer goes back to the line |
@@ -37,7 +36,7 @@ assistive technology, so anything it shows must also be available as text.
 
 - The stage is 320 by 180 pixels and scales by whole numbers only.
 - Use the palette in `pixels.ts`. Characters have a dark outline; the ground stays low in contrast.
-- Villagers are drawn facing right and flipped to walk left. Shopkeepers face the reader.
+- Adventurers are drawn facing right and flipped to walk left. Shopkeepers face the reader.
 - With reduced motion, nothing walks or bobs, and steps open at their final state.
 
 ## Changing the art

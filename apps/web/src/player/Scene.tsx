@@ -6,7 +6,7 @@ import type {
 import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { layOutShop, type Placed, type PlacedCashier, type Point } from './scene-layout.ts';
 
-const CAST_SIZE = 5;
+const CAST_SIZE = 10;
 const STALL_COLORS = 3;
 const SIGN = { coin: 0, alarm: 1, unconfirmed: 2, stars: 3 };
 /** Matches the movement transition in scene.css. */
@@ -82,7 +82,7 @@ function Stall({
       >
         <div className="sprite awning" style={frame('stalls', look[actor.status])} />
         {actor.status !== 'closed' && (
-          <div className="sprite shopkeeper" style={frame('shopkeepers', 0, colour)} />
+          <div className="sprite monster" style={frame('monsters', 0, colour)} />
         )}
         {actor.status === 'crashed' && <Sign kind="stars" />}
         <div className="sprite counter" style={frame('counter')} />
@@ -100,7 +100,7 @@ function Customer({
 }) {
   return (
     <Walker x={x} y={y} id={actor.id} place={actor.place}>
-      <div className="sprite villager" style={frame('villagers', 0, index % CAST_SIZE)} />
+      <div className="sprite adventurer" style={frame('adventurers', 0, index % CAST_SIZE)} />
       <div
         className="sprite basket"
         style={frame('baskets', actor.items > 4 ? 2 : actor.items > 2 ? 1 : 0)}

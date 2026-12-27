@@ -52,7 +52,7 @@ test('draws the scene with images that exist, in whole pixels', async ({ page })
   await expect.poll(() => art.size).toBeGreaterThanOrEqual(7);
   expect([...new Set(art.values())]).toEqual([200]);
   expect((await page.locator('.stage').boundingBox())?.width).toBe(640);
-  await expect(page.getByTestId('customer-1').locator('.villager')).toHaveCSS(
+  await expect(page.getByTestId('customer-1').locator('.adventurer')).toHaveCSS(
     'animation-name',
     'none',
   );

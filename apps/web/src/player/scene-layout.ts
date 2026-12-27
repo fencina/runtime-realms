@@ -21,9 +21,9 @@ export interface PlacedCashier extends Placed<CashierState> {
 }
 
 const GATE = { x: 11, y: 122, spacing: 22 };
-const LINE = { x: 142, y: 122, perRow: 7, spacing: 17, rowHeight: 23 };
+const LINE = { x: 142, y: 122, perRow: 7, spacing: 19, rowHeight: 23 };
 const STALL_X = 262;
-const SLOT = { x: 226, spacing: 15 };
+const SLOT = { x: 226, spacing: 16 };
 const ROWS: Record<number, number[]> = { 1: [122], 2: [98, 158], 3: [86, 129, 172] };
 
 /** Decides where everyone stands. Positions follow from the state alone, never from history. */

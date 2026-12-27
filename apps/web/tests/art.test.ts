@@ -26,8 +26,8 @@ describe('pixel art', () => {
   // scene.css cuts the sheets with these sizes.
   it.each([
     ['square', 320, 180],
-    ['villagers', 16 * 4, 20 * 5],
-    ['shopkeepers', 16 * 2, 18 * 3],
+    ['adventurers', 24 * 4, 30 * 10],
+    ['monsters', 22 * 2, 21 * 3],
     ['baskets', 10 * 3, 9],
     ['signs', 9 * 4, 9],
     ['stalls', 48 * 5, 40],

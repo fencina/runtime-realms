@@ -28,12 +28,32 @@ export const PALETTE: Record<string, string> = {
   e: '#a19eb0',
   E: '#66627c',
   d: '#332c4a',
-  // Ground and masonry, kept low in contrast so that characters stand out.
-  1: '#c9a878',
-  2: '#bd9a6b',
-  3: '#a9875c',
-  4: '#7f8fa8',
-  5: '#64738d',
+  // Skin in shade, and a darker skin with its shade.
+  a: '#c98d68',
+  q: '#a86f4a',
+  Q: '#7d4c33',
+  // Blond in shade, indigo, polished steel, and dark pink.
+  Y: '#c08f35',
+  v: '#43508f',
+  V: '#2a3163',
+  l: '#d3dbe6',
+  M: '#a84f6d',
+  // Sky, distant mountains and snow.
+  u: '#6c9fd4',
+  U: '#8fbde2',
+  W: '#c3dfec',
+  9: '#6478a3',
+  0: '#8799bd',
+  // Paving and grass, kept low in contrast so that characters stand out.
+  1: '#b9a98c',
+  2: '#a9987b',
+  3: '#8f7f66',
+  6: '#6d9a50',
+  7: '#557d42',
+  8: '#86b061',
+  // Castle stone, from lit to shaded.
+  4: '#a9afc0',
+  5: '#7f869c',
 };
 
 /** Splits a drawing into rows, and rejects one whose rows differ in width. */

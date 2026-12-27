@@ -51,13 +51,13 @@
   --top: -40;
 }
 
-.shopkeeper {
-  --w: 16;
-  --h: 18;
+.monster {
+  --w: 22;
+  --h: 21;
   --columns: 2;
   --rows: 3;
-  --left: -8;
-  --top: -30;
+  --left: -11;
+  --top: -31;
 }
 
 .counter {
@@ -69,14 +69,14 @@
 
 .stall > .sign {
   --left: -4.5;
-  --top: -29;
+  --top: -31;
 }
 
-.stall[data-status='crashed'] .shopkeeper {
-  --top: -20;
+.stall[data-status='crashed'] .monster {
+  --top: -21;
 }
 
-.stall[data-busy] .shopkeeper {
+.stall[data-busy] .monster {
   animation: work 300ms steps(2) infinite;
 }
 
@@ -91,20 +91,20 @@
   }
 }
 
-.villager {
-  --w: 16;
-  --h: 20;
+.adventurer {
+  --w: 24;
+  --h: 30;
   --columns: 4;
-  --rows: 5;
-  --left: -8;
-  --top: -20;
+  --rows: 10;
+  --left: -12;
+  --top: -30;
 }
 
-.customer[data-walking] .villager {
+.customer[data-walking] .adventurer {
   animation: walk 450ms steps(4) infinite;
 }
 
-.customer[data-walking='left'] .villager {
+.customer[data-walking='left'] .adventurer {
   scale: -1 1;
 }
 
@@ -118,7 +118,7 @@
 
 .signs {
   position: absolute;
-  top: calc(-29 * var(--unit));
+  top: calc(-34 * var(--unit));
   left: 0;
   display: flex;
   translate: -50%;
@@ -140,7 +140,7 @@
     background-position-x: 0;
   }
   to {
-    background-position-x: calc(-64 * var(--unit));
+    background-position-x: calc(-96 * var(--unit));
   }
 }
 
@@ -149,7 +149,7 @@
     background-position-x: 0;
   }
   to {
-    background-position-x: calc(-32 * var(--unit));
+    background-position-x: calc(-44 * var(--unit));
   }
 }
 

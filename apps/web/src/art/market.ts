@@ -128,50 +128,128 @@ export function counter(): Canvas {
   return canvas;
 }
 
-const HOUSE = { width: 52, wall: 26 };
-
-function house(canvas: Canvas, x: number, base: number, roof: string, shade: string): void {
-  const top = base - HOUSE.wall;
+/** A cottage with a steep thatched or tiled roof. */
+function cottage(canvas: Canvas, x: number, base: number, roof: string, shade: string): void {
+  const width = 34;
+  const eaves = base - 15;
   for (let row = 0; row < 16; row++) {
-    const inset = Math.max(0, 10 - row);
-    canvas.rect(x + inset - 2, top - 12 + row, HOUSE.width - inset * 2 + 4, 1, 'k');
-    canvas.rect(
-      x + inset - 1,
-      top - 12 + row,
-      HOUSE.width - inset * 2 + 2,
-      1,
-      row === 0 || row === 15 ? 'k' : row % 4 === 3 ? shade : roof,
-    );
+    const inset = Math.round((15 - row) * 0.8);
+    canvas.rect(x + inset - 3, eaves - 14 + row, width - inset * 2 + 6, 1, 'k');
+    if (row > 0 && row < 15) {
+      const tiles = row % 3 === 0 ? shade : roof;
+      canvas.rect(x + inset - 2, eaves - 14 + row, width - inset * 2 + 4, 1, tiles);
+    }
   }
-  canvas.rect(x, top + 4, HOUSE.width, HOUSE.wall - 4, 'k');
-  canvas.rect(x + 1, top + 4, HOUSE.width - 2, HOUSE.wall - 5, 's');
-  canvas.rect(x + 1, top + 4, HOUSE.width - 2, 2, '3');
-  for (const beam of [0, 25, HOUSE.width - 3]) canvas.rect(x + beam, top + 4, 3, 21, 'n');
-  for (const window of [8, 35]) {
-    canvas.rect(x + window, top + 9, 10, 10, 'k');
-    canvas.rect(x + window + 1, top + 10, 8, 8, 'y');
-    canvas.rect(x + window + 4, top + 10, 1, 8, 'N');
-    canvas.rect(x + window + 1, top + 13, 8, 1, 'N');
+  canvas.rect(x, eaves + 2, width, 13, 'k');
+  canvas.rect(x + 1, eaves + 2, width - 2, 12, 's');
+  canvas.rect(x + 1, eaves + 2, width - 2, 1, '3');
+  for (const beam of [1, 12, 21, width - 3]) canvas.rect(x + beam, eaves + 2, 2, 12, 'n');
+  canvas.rect(x + 14, eaves + 5, 7, 9, 'k');
+  canvas.rect(x + 15, eaves + 6, 5, 8, 'N');
+  canvas.set(x + 18, eaves + 10, 'y');
+  for (const window of [5, 25]) {
+    canvas.rect(x + window - 1, eaves + 5, 6, 6, 'k');
+    canvas.rect(x + window, eaves + 6, 4, 4, 'y');
+    canvas.rect(x + window + 2, eaves + 6, 1, 4, 'O');
   }
+  canvas.rect(x + 24, eaves - 14, 5, 8, 'k');
+  canvas.rect(x + 25, eaves - 13, 3, 7, '5');
 }
 
-const TREE = grid(`
-  .....kkkkkk.....
-  ...kkggggggkk...
-  ..kggggggggggk..
-  .kggwggggggggGk.
-  .kgggggggggGgGk.
-  kggggggGgggggGGk
-  kgggggggggggGGGk
-  kgGggggggggGGGGk
-  .kGGggGggGGGGGk.
-  .kGGGGGGGGGGGGk.
-  ..kkGGGGGGGGkk..
-  ....kkknNkkk....
-  ......knNk......
-  ......knNk......
-  .....knnNNk.....
-  .....kkkkkk.....`);
+/** A block of castle stone: lit from the left, with scattered brick marks and battlements. */
+function keep(canvas: Canvas, x: number, top: number, width: number, base: number): void {
+  canvas.rect(x, top, width, base - top, 'k');
+  canvas.rect(x + 1, top + 1, width - 2, base - top - 1, '4');
+  canvas.rect(x + 1, top + 1, 1, base - top - 1, 'l');
+  const shaded = Math.max(2, Math.floor(width / 4));
+  canvas.rect(x + width - 1 - shaded, top + 1, shaded, base - top - 1, '5');
+  for (let y = top + 4, row = 0; y < base - 1; y += 4, row++) {
+    for (let brick = 3 + ((row * 5) % 7); brick < width - 5; brick += 9) {
+      canvas.rect(x + brick, y, 3, 1, '5');
+    }
+  }
+  for (let merlon = -1; merlon < width; merlon += 5) {
+    canvas.rect(x + merlon, top - 4, 4, 5, 'k');
+    canvas.rect(x + merlon + 1, top - 3, 2, 4, merlon + 4 > width - shaded ? '5' : '4');
+  }
+  canvas.rect(x, top + 1, width, 1, '5');
+}
+
+function spire(canvas: Canvas, x: number, top: number, width: number, base: number): void {
+  keep(canvas, x, top, width, base);
+  const height = width + 3;
+  for (let row = 0; row < height; row++) {
+    const half = Math.round(((row + 1) / height) * (width / 2 + 1));
+    const middle = x + Math.floor(width / 2);
+    canvas.rect(middle - half - 1, top - height + row, half * 2 + 2, 1, 'k');
+    canvas.rect(middle - half, top - height + row, half, 1, 'b');
+    canvas.rect(middle, top - height + row, half, 1, 'B');
+  }
+  canvas.rect(x - 2, top, width + 4, 1, 'k');
+}
+
+function slit(canvas: Canvas, x: number, y: number): void {
+  canvas.rect(x - 1, y, 4, 6, 'k');
+  canvas.rect(x, y + 1, 2, 4, 'y');
+}
+
+function pennant(canvas: Canvas, x: number, y: number): void {
+  canvas.rect(x, y, 1, 9, 'k');
+  canvas.rect(x + 1, y, 7, 2, 'r');
+  canvas.rect(x + 1, y + 2, 5, 1, 'R');
+}
+
+function banner(canvas: Canvas, x: number, y: number): void {
+  canvas.rect(x, y, 7, 13, 'k');
+  canvas.rect(x + 1, y, 5, 11, 'r');
+  canvas.rect(x + 5, y, 1, 11, 'R');
+  canvas.rect(x + 3, y + 2, 1, 6, 'y');
+  canvas.rect(x + 2, y + 4, 3, 1, 'y');
+  canvas.set(x + 3, y + 11, 'k');
+  canvas.set(x + 3, y + 12, '.');
+}
+
+function castle(canvas: Canvas, x: number, base: number): void {
+  spire(canvas, x + 24, base - 48, 13, base);
+  spire(canvas, x + 57, base - 48, 13, base);
+  pennant(canvas, x + 30, base - 72);
+  pennant(canvas, x + 63, base - 72);
+  keep(canvas, x + 32, base - 39, 30, base);
+  slit(canvas, x + 40, base - 33);
+  slit(canvas, x + 52, base - 33);
+  keep(canvas, x + 6, base - 23, 82, base);
+  spire(canvas, x, base - 32, 14, base);
+  spire(canvas, x + 80, base - 32, 14, base);
+  slit(canvas, x + 27, base - 40);
+  slit(canvas, x + 65, base - 40);
+  slit(canvas, x + 6, base - 25);
+  slit(canvas, x + 86, base - 25);
+  banner(canvas, x + 24, base - 18);
+  banner(canvas, x + 63, base - 18);
+  // The gatehouse, with its portcullis down.
+  canvas.rect(x + 37, base - 17, 20, 17, 'k');
+  canvas.rect(x + 39, base - 19, 16, 3, 'k');
+  canvas.rect(x + 39, base - 16, 16, 16, 'N');
+  for (let bar = 41; bar < 55; bar += 4) canvas.rect(x + bar, base - 16, 1, 16, 'k');
+  for (const y of [12, 7, 2]) canvas.rect(x + 39, base - y, 16, 1, 'k');
+}
+
+const PINE = grid(`
+  ......kk......
+  .....kGGk.....
+  .....kgGk.....
+  ....kggGGk....
+  ...kkgGGGkk...
+  ....kggGGk....
+  ...kgggGGGk...
+  ..kkggGGGGkk..
+  ...kgggGGGk...
+  ..kgggGGGGGk..
+  .kggggGGGGGGk.
+  .kkkkkkkkkkkk.
+  .....knNk.....
+  .....knNk.....
+  .....kkkk.....`);
 
 const POST = grid(`
   .kk.
@@ -183,51 +261,107 @@ const POST = grid(`
   .nN.
   kkkk`);
 
-/** The market square: a gate on the left, a roped line in the middle, room for stalls on the right. */
-export function square(): Canvas {
-  const canvas = new Canvas(320, 180);
-  canvas.rect(0, 0, 320, 40, '4');
-  for (const [x, y, width] of [
-    [30, 7, 26],
-    [128, 4, 34],
-    [236, 8, 30],
+/** A pseudo-random number that is the same in every build. */
+const scatter = (x: number, y: number) => ((x * 73 + y * 179 + x * y * 7) % 97) / 97;
+
+function landscape(canvas: Canvas): void {
+  canvas.rect(0, 0, 320, 18, 'u');
+  canvas.rect(0, 18, 320, 14, 'U');
+  canvas.rect(0, 32, 320, 20, 'W');
+  // The bands of sky blend through a checkerboard.
+  for (const [edge, above, below] of [
+    [18, 'u', 'U'],
+    [32, 'U', 'W'],
   ] as const) {
-    canvas.rect(x, y, width, 3, 'w');
-    canvas.rect(x + 5, y - 2, width - 12, 2, 'w');
-  }
-  // Paving, laid like bricks. The odd darker stone breaks the repetition.
-  canvas.rect(0, 38, 320, 142, '1');
-  for (let y = 40, row = 0; y < 180; y += 10, row++) {
-    canvas.rect(0, y, 320, 1, '2');
-    for (let x = (row % 2) * 10; x < 320; x += 20) {
-      canvas.rect(x, y, 1, 10, '2');
-      if ((x * 7 + row * 13) % 11 === 0) canvas.rect(x + 2, y + 2, 17, 7, '2');
+    for (let y = edge - 2; y < edge + 2; y++) {
+      for (let x = y % 2; x < 320; x += 2) canvas.set(x, y, y < edge ? below : above);
     }
   }
-  house(canvas, 34, 40, 'r', 'R');
-  house(canvas, 104, 40, 'b', 'B');
-  house(canvas, 174, 40, 'o', 'O');
-  house(canvas, 256, 40, 'r', 'R');
-  for (const x of [87, 157, 230]) canvas.draw(TREE, x, 27);
-  canvas.rect(0, 40, 320, 1, '3');
-
-  // The gate that customers come through.
-  canvas.rect(0, 72, 25, 26, 'k');
-  for (let y = 73; y < 97; y += 6) {
-    canvas.rect(0, y, 24, 5, '4');
-    canvas.rect(((y / 6) | 0) % 2 ? 7 : 15, y, 1, 5, '5');
-    canvas.rect(0, y + 5, 24, 1, '5');
+  for (const [x, y, width] of [
+    [12, 10, 30],
+    [186, 7, 38],
+    [282, 14, 26],
+  ] as const) {
+    canvas.rect(x, y, width, 3, 'w');
+    canvas.rect(x + 6, y - 2, width - 16, 2, 'w');
+    canvas.rect(x + 3, y + 3, width - 8, 1, 'W');
   }
-  canvas.rect(0, 68, 27, 5, 'k');
-  canvas.rect(0, 69, 26, 3, 'e');
-  canvas.rect(4, 81, 14, 17, 'k');
-  canvas.rect(5, 82, 12, 16, 'd');
+  for (const [peak, top, slope] of [
+    [30, 20, 1.5],
+    [205, 14, 1.4],
+    [258, 22, 1.7],
+    [305, 17, 1.4],
+    [160, 24, 1.6],
+  ] as const) {
+    for (let y = top; y < 52; y++) {
+      const half = Math.round((y - top) * slope) + 1;
+      canvas.rect(peak - half, y, half, 1, '0');
+      canvas.rect(peak, y, half, 1, '9');
+      const snow = y < top + 7 ? half : y < top + 9 ? Math.round(half / 2) : 0;
+      canvas.rect(peak - snow, y, snow, 1, 'w');
+      canvas.rect(peak, y, Math.max(0, snow - 1), 1, 'W');
+    }
+  }
+  canvas.rect(0, 48, 320, 18, '6');
+  canvas.rect(0, 48, 320, 1, '7');
+}
 
+function plaza(canvas: Canvas): void {
+  canvas.rect(0, 62, 320, 118, '1');
+  for (let y = 64, row = 0; y < 180; y += 8, row++) {
+    for (let x = -((row * 7) % 14), column = 0; x < 320; x += 14, column++) {
+      const worn = scatter(column, row);
+      if (worn < 0.25) canvas.rect(x + 1, y + 1, 12, 6, '2');
+      // Rounded cobbles: only the corners and a shadow underneath.
+      canvas.rect(x + 2, y + 7, 10, 1, '2');
+      canvas.rect(x, y + 1, 1, 5, '2');
+      if (worn > 0.93) {
+        canvas.rect(x + 4, y + 6, 3, 2, '7');
+        canvas.set(x + 5, y + 5, '6');
+      }
+    }
+  }
+  // The lawn meets the paving in an uneven edge.
+  for (let x = 0; x < 320; x++) {
+    const edge = 61 + Math.round(scatter(x >> 2, 3) * 3);
+    canvas.rect(x, 58, 1, edge - 58, '6');
+    canvas.set(x, edge, '7');
+    if (scatter(x, 9) > 0.8) canvas.rect(x, 52 + Math.round(scatter(x, 5) * 7), 1, 2, '8');
+  }
+}
+
+/** The town gate that customers come through. */
+function townGate(canvas: Canvas): void {
+  keep(canvas, -2, 76, 30, 106);
+  canvas.rect(4, 87, 16, 19, 'k');
+  canvas.rect(6, 85, 12, 3, 'k');
+  canvas.rect(6, 88, 12, 18, 'd');
+  canvas.rect(7, 86, 10, 3, 'd');
+  for (const x of [0, 21]) {
+    canvas.rect(x, 90, 4, 3, 'k');
+    canvas.rect(x + 1, 87, 2, 4, 'o');
+    canvas.set(x + 1, 88, 'y');
+    canvas.set(x + 2, 89, 'y');
+  }
+}
+
+/** The square of a castle town: a gate on the left, a roped line, and room for stalls. */
+export function square(): Canvas {
+  const canvas = new Canvas(320, 180);
+  landscape(canvas);
+  plaza(canvas);
+  for (const x of [28, 142, 156, 306]) canvas.draw(PINE, x, 38);
+  cottage(canvas, 2, 58, 'o', 'O');
+  cottage(canvas, 178, 58, 'r', 'R');
+  cottage(canvas, 222, 56, 'y', 'Y');
+  cottage(canvas, 268, 58, 'o', 'O');
+  castle(canvas, 46, 66);
+  townGate(canvas);
   // Ropes along the line.
-  for (const y of [100, 154]) {
-    canvas.rect(32, y + 3, 120, 1, 'r');
-    canvas.rect(32, y + 4, 120, 1, 'R');
-    for (let x = 30; x <= 150; x += 24) canvas.draw(POST, x, y);
+  for (const y of [100, 156]) {
+    canvas.rect(34, y + 3, 120, 1, 'r');
+    canvas.rect(34, y + 4, 120, 1, 'R');
+    for (let x = 32; x <= 152; x += 24) canvas.draw(POST, x, y);
   }
   return canvas;
 }
