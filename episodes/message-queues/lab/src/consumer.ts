@@ -30,7 +30,7 @@ async function checkOut(customer: Customer): Promise<void> {
 }
 // #endregion
 
-async function serve(message: ConsumeMessage, delivered: string): Promise<void> {
+async function serve(message: ConsumeMessage, deliveredEventId: string): Promise<void> {
   const id = String(message.properties.messageId);
 
   // #region reject-invalid
@@ -44,7 +44,7 @@ async function serve(message: ConsumeMessage, delivered: string): Promise<void> 
     emit('message.rejected', {
       at: 'src/consumer.ts#reject-invalid',
       message: id,
-      cause: delivered,
+      causedByEventId: deliveredEventId,
       payload: { reason: String(error) },
     });
     return;
@@ -52,17 +52,17 @@ async function serve(message: ConsumeMessage, delivered: string): Promise<void> 
   // #endregion
 
   // #region work-then-ack
-  const started = emit('message.processing.started', {
+  const startedEventId = emit('message.processing.started', {
     at: 'src/consumer.ts#process-message',
     message: id,
-    cause: delivered,
+    causedByEventId: deliveredEventId,
     payload: {},
   });
   await checkOut(customer);
-  const completed = emit('message.processing.completed', {
+  const completedEventId = emit('message.processing.completed', {
     at: 'src/consumer.ts#process-message',
     message: id,
-    cause: started,
+    causedByEventId: startedEventId,
     payload: {},
   });
 
@@ -75,7 +75,7 @@ async function serve(message: ConsumeMessage, delivered: string): Promise<void> 
   emit('message.ack.sent', {
     at: 'src/consumer.ts#acknowledge-message',
     message: id,
-    cause: completed,
+    causedByEventId: completedEventId,
     payload: { deliveryTag: message.fields.deliveryTag },
   });
   // #endregion
@@ -102,16 +102,16 @@ const { consumerTag } = await channel.consume(
     // The broker cancelled the subscription, for example because the queue was deleted.
     if (!message) throw new Error('Subscription cancelled by the broker');
 
-    const delivered = emit('message.delivered', {
+    const deliveredEventId = emit('message.delivered', {
       at: 'src/consumer.ts#receive-delivery',
       message: String(message.properties.messageId),
-      cause: message.properties.headers?.['x-cause'] as string | undefined,
+      causedByEventId: message.properties.headers?.['x-caused-by-event-id'] as string | undefined,
       payload: {
         deliveryTag: message.fields.deliveryTag,
         redelivered: message.fields.redelivered,
       },
     });
-    work = work.then(() => serve(message, delivered));
+    work = work.then(() => serve(message, deliveredEventId));
   },
   { noAck: false }, // Manual acknowledgement: receiving a message is not the same as handling it.
 );

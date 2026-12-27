@@ -16,7 +16,7 @@ const emit = createEmitter(settings.id, sendToRecorder);
 
 // #region publish-message
 function publish(channel: ConfirmChannel, customer: Customer): Promise<void> {
-  const requested = emit('message.publish.requested', {
+  const requestedEventId = emit('message.publish.requested', {
     at: 'src/producer.ts#publish-message',
     message: customer.id,
     payload: { exchange: EXCHANGE, routingKey: ROUTING_KEY, items: customer.items },
@@ -31,7 +31,7 @@ function publish(channel: ConfirmChannel, customer: Customer): Promise<void> {
         messageId: customer.id,
         persistent: true, // Ask the broker to write the message to disk.
         mandatory: true, // Return the message if no queue is bound for it.
-        headers: { 'x-cause': requested },
+        headers: { 'x-caused-by-event-id': requestedEventId },
       },
       // #region publisher-confirm
       (error) => {
@@ -40,7 +40,7 @@ function publish(channel: ConfirmChannel, customer: Customer): Promise<void> {
         emit('message.publish.confirmed', {
           at: 'src/producer.ts#publisher-confirm',
           message: customer.id,
-          cause: requested,
+          causedByEventId: requestedEventId,
           payload: {},
         });
         resolve();
