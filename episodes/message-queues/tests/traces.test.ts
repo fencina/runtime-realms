@@ -5,6 +5,7 @@ import { findStaleFiles, hashLab, readAnchors } from '@runtime-realms/trace/sour
 import { describe, expect, it } from 'vitest';
 import { SCENARIOS } from '../lab/src/scenarios.ts';
 import { findProblems } from '../verify.ts';
+import { expectLesson } from './lessons.ts';
 
 const EPISODE = join(import.meta.dirname, '..');
 const files = await readdir(join(EPISODE, 'traces'));
@@ -36,6 +37,10 @@ describe.each(files)('published trace %s', async (file) => {
 
   it('is consistent with itself', () => {
     expect(findProblems(trace)).toEqual([]);
+  });
+
+  it('shows what the article says it shows', () => {
+    expectLesson(trace);
   });
 
   it('refers to source regions that exist', async () => {
